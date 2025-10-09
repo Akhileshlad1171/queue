@@ -21,6 +21,7 @@
 #include "cmsis_os.h"
 #include <stdio.h>
 #include <string.h>
+#include "drv_debug_uart.h"
 
 
 /* Private includes ----------------------------------------------------------*/
@@ -111,7 +112,8 @@ int main(void)
     
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  MX_USART1_UART_Init();
+ // MX_USART1_UART_Init();
+  DEBUG_UART_InIt();
   /* USER CODE BEGIN 2 */
   
    pool_id = osPoolCreate(osPool(pool));
@@ -271,6 +273,7 @@ void SystemClock_Config(void)
   * @param None
   * @retval None
   */
+#if 0
 static void MX_USART1_UART_Init(void)
 {
 
@@ -313,6 +316,7 @@ static void MX_USART1_UART_Init(void)
   /* USER CODE END USART1_Init 2 */
 
 }
+#endif
 
 /**
   * @brief GPIO Initialization Function

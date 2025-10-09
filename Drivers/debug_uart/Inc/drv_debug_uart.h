@@ -20,14 +20,19 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
-#include "drv_mcs_utils.h"
+//#include "drv_mcs_utils.h"
 /* includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
 
 /* typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
- 
+ typedef enum _MCS_Status_t
+{
+  MCS_STATUS_DEFAULT    = 0x00,
+  MCS_STATUS_OK         = 0x01,
+  MCS_STATUS_ERROR    	= 0x02,
+}MCS_Status_t;
 /* USER CODE END PTD */
 
 /* define ------------------------------------------------------------*/

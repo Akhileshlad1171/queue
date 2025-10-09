@@ -116,6 +116,7 @@ int main(void)
   DEBUG_UART_InIt();
   /* USER CODE BEGIN 2 */
   DEBUG_TRACEln("this is sub branch  commit ");
+  DEBUG_TRACEln("this is  2nd sub branch  commit ");
   
    pool_id = osPoolCreate(osPool(pool));
    if(pool_id==NULL){

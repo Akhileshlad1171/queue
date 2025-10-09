@@ -1,0 +1,35 @@
+# Ignore code editor settings and related info files
+.vscode/
+.metadata/
+
+# Ignore all directories exclusive to modes created on your local directory
+Debug/
+Release/
+BrowseInfo/
+Exe/
+List/
+Obj/
+
+
+# Ignore log related information storing folders
+LogFiles/
+ConfigFiles/
+TestFiles/
+
+# files/folders to exclude when working with IAR
+settings/
+*.dep
+
+# if you use C-STAT or C-RUN
+*.ewt
+
+# debugger settings
+*.ewd
+
+# workspace file
+#*.eww
+
+# To Remove backup files related to MX
+*.bak
+
+#Project Specific Files Exclusions

@@ -115,7 +115,7 @@ int main(void)
  // MX_USART1_UART_Init();
   DEBUG_UART_InIt();
   /* USER CODE BEGIN 2 */
-  DEBUG_TRACEln("this is 2nd  assist commit ");
+  DEBUG_TRACEln("this is 3nd  assist commit ");
   
    pool_id = osPoolCreate(osPool(pool));
    if(pool_id==NULL){

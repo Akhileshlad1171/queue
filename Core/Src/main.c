@@ -112,7 +112,7 @@ int main(void)
   MX_USART1_UART_Init();
   MX_WWDG_Init();
   /* USER CODE BEGIN 2 */
-  DEBUG_TRACEln("this is bad commit ");
+  //DEBUG_TRACEln("this is bad commit ");
   
    pool_id = osPoolCreate(osPool(pool));
    if(pool_id==NULL){
@@ -153,7 +153,7 @@ int main(void)
   /* USER CODE END RTOS_THREADS */
 
   /* Start scheduler */
-  osKernelStart();
+ // osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
 
@@ -161,6 +161,9 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    
+    HAL_WWDG_Refresh(&hwwdg); // keep system alive
+    HAL_Delay(10);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

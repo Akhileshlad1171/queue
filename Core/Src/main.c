@@ -19,10 +19,6 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "cmsis_os.h"
-#include <stdio.h>
-#include <string.h>
-#include "drv_debug_uart.h"
-
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -47,6 +43,8 @@
 /* Private variables ---------------------------------------------------------*/
 UART_HandleTypeDef huart1;
 
+WWDG_HandleTypeDef hwwdg;
+
 osThreadId defaultTaskHandle;
 /* USER CODE BEGIN PV */
 typedef struct 
@@ -70,9 +68,8 @@ typedef struct
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART1_UART_Init(void);
+static void MX_WWDG_Init(void);
 void StartDefaultTask(void const * argument);
-void producertask(void const * argument);
-void consumertask(void const * argument);
 
 /* USER CODE BEGIN PFP */
 
@@ -109,11 +106,11 @@ int main(void)
   /* USER CODE BEGIN SysInit */
 
   /* USER CODE END SysInit */
-    
+
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
- // MX_USART1_UART_Init();
-  DEBUG_UART_InIt();
+  MX_USART1_UART_Init();
+  MX_WWDG_Init();
   /* USER CODE BEGIN 2 */
   DEBUG_TRACEln("this is bad commit ");
   
@@ -148,12 +145,8 @@ int main(void)
 
   /* Create the thread(s) */
   /* definition and creation of defaultTask */
-     osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
-     defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
-     osThreadDef(prod, producertask, osPriorityNormal, 0, 128);
-     osThreadCreate(osThread(prod), NULL);
-     osThreadDef(cons, consumertask, osPriorityNormal, 0, 128);
-     osThreadCreate(osThread(cons), NULL);
+  osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
+  defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -174,60 +167,6 @@ int main(void)
   }
   /* USER CODE END 3 */
 }
-
-
-void producertask(void const * argument)
-{
-  
-  static uint32_t counter = 0;
-  
-  for(;;)
-  {
-    
-    dummy* msg = (dummy*)osPoolAlloc(pool_id);
-    
-    if(msg==NULL)
-    {
-      error++;
-      return;  
-    }else{
-      msg->id=counter++;
-      
-      osMessagePut(msg_id,(uintptr_t)msg,osWaitForever);
-       osDelay(200);
-   
-    }
-    
-  }
-}
-
-void consumertask(void const * argument)
-{
-  osEvent evt;
-  dummy element;
-  char buffer[64];
-  
-  for(;;)
-    
-  {
-    evt = osMessageGet(msg_id,osWaitForever);
-    
-    if(evt.status==osEventMessage)
-       {
-      
-         dummy* rec_msg = (dummy*)evt.value.p;
-         memcpy(&element,rec_msg,sizeof(dummy));   
-         int len = snprintf(buffer, sizeof(buffer),"ID: %lu ",rec_msg->id);
-         HAL_UART_Transmit(&huart1, (uint8_t *)buffer, len, HAL_MAX_DELAY);
-         osPoolFree(pool_id,rec_msg);   
-       }
- 
-  }
- 
-}
-
-
-
 
 /**
   * @brief System Clock Configuration
@@ -274,7 +213,6 @@ void SystemClock_Config(void)
   * @param None
   * @retval None
   */
-#if 0
 static void MX_USART1_UART_Init(void)
 {
 
@@ -317,7 +255,36 @@ static void MX_USART1_UART_Init(void)
   /* USER CODE END USART1_Init 2 */
 
 }
-#endif
+
+/**
+  * @brief WWDG Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_WWDG_Init(void)
+{
+
+  /* USER CODE BEGIN WWDG_Init 0 */
+
+  /* USER CODE END WWDG_Init 0 */
+
+  /* USER CODE BEGIN WWDG_Init 1 */
+
+  /* USER CODE END WWDG_Init 1 */
+  hwwdg.Instance = WWDG;
+  hwwdg.Init.Prescaler = WWDG_PRESCALER_1;
+  hwwdg.Init.Window = 80;
+  hwwdg.Init.Counter = 127;
+  hwwdg.Init.EWIMode = WWDG_EWI_ENABLE;
+  if (HAL_WWDG_Init(&hwwdg) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN WWDG_Init 2 */
+
+  /* USER CODE END WWDG_Init 2 */
+
+}
 
 /**
   * @brief GPIO Initialization Function
